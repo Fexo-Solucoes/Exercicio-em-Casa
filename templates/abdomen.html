@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Exercícios de abdômen | Exercícios em Casa{% endblock %}
+
+{% block conteudo %}
+<main class="pagina-treino">
+    <small>SELECIONE UM EXERCÍCIO</small>
+    <h1>Exercícios de abdômen</h1>
+    <p>Clique em uma imagem para abrir ou fechar o vídeo correspondente.</p>
+
+    <!-- Tabela simples: uma coluna e três linhas. -->
+    <table class="tabela-exercicios">
+        <tbody>
+            <tr><td><details><summary><img src="{% static 'imagens/abdomen1.png' %}" alt="Exercício de abdômen 1"><span>Abdômen 1 — Clique para assistir</span></summary><video controls preload="metadata"><source src="{% static 'videos/abdomen1.mp4' %}" type="video/mp4">Seu navegador não reproduziu o vídeo.</video></details></td></tr>
+            <tr><td><details><summary><img src="{% static 'imagens/abdomen2.png' %}" alt="Exercício de abdômen 2"><span>Abdômen 2 — Clique para assistir</span></summary><video controls preload="metadata"><source src="{% static 'videos/abdomen2.mp4' %}" type="video/mp4">Seu navegador não reproduziu o vídeo.</video></details></td></tr>
+            <tr><td><details><summary><img src="{% static 'imagens/abdomen3.png' %}" alt="Exercício de abdômen 3"><span>Abdômen 3 — Clique para assistir</span></summary><video controls preload="metadata"><source src="{% static 'videos/abdomen3.mp4' %}" type="video/mp4">Seu navegador não reproduziu o vídeo.</video></details></td></tr>
+        </tbody>
+    </table>
+    <a class="voltar" href="{% url 'inicio' %}">← VOLTAR</a>
+</main>
+{% endblock %}

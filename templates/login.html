@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Entrar | Exercícios em Casa{% endblock %}
+
+{% block conteudo %}
+<main class="pagina-formulario">
+    <form class="formulario" method="post">
+        <h1>Entrar</h1>
+        <p>Digite seu nome de usuário e sua senha.</p>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">ENTRAR</button>
+        <a href="{% url 'cadastro' %}">Ainda não tenho cadastro</a>
+    </form>
+</main>
+{% endblock %}

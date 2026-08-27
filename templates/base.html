@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Exercícios em Casa{% endblock %}</title>
+    <!-- O comando static encontra o arquivo CSS dentro da pasta static. -->
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+    <!-- Aparência usada somente pelos novos componentes administrativos. -->
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+    <header class="cabecalho">
+        <a class="marca" href="{% url 'inicio' %}"><span>E</span> EXERCÍCIOS <strong>EM CASA</strong></a>
+        <div class="conta">
+            {% if user.is_authenticated %}
+                <span>Olá, {{ user.username }}!</span>
+                {% if user.is_superuser %}
+                    <!-- Este botão aparece somente para o administrador. -->
+                    <a class="botao-admin" href="{% url 'lista_clientes' %}">Administrar clientes</a>
+                {% endif %}
+                <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button>Sair</button></form>
+            {% else %}
+                <a href="{% url 'login' %}">Entrar</a>
+                <a class="botao-escuro" href="{% url 'cadastro' %}">Criar conta</a>
+            {% endif %}
+        </div>
+    </header>
+
+    {% block conteudo %}{% endblock %}
+
+    <footer class="rodape">
+        <strong>EXERCÍCIOS EM CASA</strong>
+        <span>Movimento, saúde e bem-estar todos os dias.</span>
+    </footer>
+</body>
+</html>

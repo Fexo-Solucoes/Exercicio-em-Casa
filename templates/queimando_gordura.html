@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Queimando gordura | Exercícios em Casa{% endblock %}
+
+{% block conteudo %}
+<main class="pagina-treino">
+    <small>SELECIONE UM EXERCÍCIO</small>
+    <h1>Queimando gordura</h1>
+    <p>Clique em uma imagem para abrir ou fechar o vídeo correspondente.</p>
+    <table class="tabela-exercicios">
+        <tbody>
+            <tr><td><details><summary><img src="{% static 'imagens/queimando_gordura1.png' %}" alt="Exercício para queimar gordura 1"><span>Queimando gordura 1 — Clique para assistir</span></summary><video controls preload="metadata"><source src="{% static 'videos/queimando_gordura1.mp4' %}" type="video/mp4">Seu navegador não reproduziu o vídeo.</video></details></td></tr>
+            <tr><td><details><summary><img src="{% static 'imagens/queimando_gordura2.png' %}" alt="Exercício para queimar gordura 2"><span>Queimando gordura 2 — Clique para assistir</span></summary><video controls preload="metadata"><source src="{% static 'videos/queimando_gordura2.mp4' %}" type="video/mp4">Seu navegador não reproduziu o vídeo.</video></details></td></tr>
+            <tr><td><details><summary><img src="{% static 'imagens/queimando_gordura3.png' %}" alt="Exercício para queimar gordura 3"><span>Queimando gordura 3 — Clique para assistir</span></summary><video controls preload="metadata"><source src="{% static 'videos/queimando_gordura3.mp4' %}" type="video/mp4">Seu navegador não reproduziu o vídeo.</video></details></td></tr>
+        </tbody>
+    </table>
+    <a class="voltar" href="{% url 'inicio' %}">← VOLTAR</a>
+</main>
+{% endblock %}

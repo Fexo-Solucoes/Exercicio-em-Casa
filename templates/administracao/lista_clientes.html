@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Administrar clientes | Exercícios em Casa{% endblock %}
+
+{% block conteudo %}
+<main class="pagina-admin">
+    <div class="admin-titulo">
+        <div>
+            <small>ÁREA RESTRITA AO ADMINISTRADOR</small>
+            <h1>Clientes cadastrados</h1>
+            <p>Pesquise, edite ou exclua os usuários comuns do site.</p>
+        </div>
+        <a class="botao-secundario" href="/admin/">Administração padrão do Django</a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="mensagem-sucesso">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form class="pesquisa-clientes" method="get">
+        <label for="busca">Pesquisar cliente</label>
+        <div>
+            <input id="busca" name="busca" value="{{ busca }}" placeholder="Nome de usuário, nome ou e-mail">
+            <button type="submit">PESQUISAR</button>
+            {% if busca %}<a href="{% url 'lista_clientes' %}">Limpar</a>{% endif %}
+        </div>
+    </form>
+
+    <div class="tabela-responsiva">
+        <table class="tabela-clientes">
+            <thead><tr><th>Usuário</th><th>Nome completo</th><th>E-mail</th><th>Situação</th><th>Cadastro</th><th>Ações</th></tr></thead>
+            <tbody>
+                {% for cliente in clientes %}
+                    <tr>
+                        <td><strong>{{ cliente.username }}</strong></td>
+                        <td>{{ cliente.get_full_name|default:"Não informado" }}</td>
+                        <td>{{ cliente.email|default:"Não informado" }}</td>
+                        <td>{% if cliente.is_active %}<span class="situacao ativo">Ativo</span>{% else %}<span class="situacao inativo">Inativo</span>{% endif %}</td>
+                        <td>{{ cliente.date_joined|date:"d/m/Y" }}</td>
+                        <td class="acoes-cliente"><a href="{% url 'editar_cliente' cliente.id %}">Editar</a><a class="excluir" href="{% url 'excluir_cliente' cliente.id %}">Excluir</a></td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6" class="sem-clientes">Nenhum cliente foi encontrado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <a class="voltar" href="{% url 'inicio' %}">← VOLTAR PARA O SITE</a>
+</main>
+{% endblock %}

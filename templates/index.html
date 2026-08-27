@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block conteudo %}
+<div class="estrutura">
+    <aside class="menu-lateral">
+        <p>MENU DE EXERCÍCIOS</p>
+        <a href="{% url 'abdomen' %}">◎ Exercícios de abdômen</a>
+        <a href="{% url 'biceps' %}">⌁ Exercícios para o bíceps</a>
+        <a href="{% url 'gordura' %}">♨ Queimando gordura</a>
+        <div class="dica">♥ <span><strong>30 minutos</strong><br>por dia fazem a diferença.</span></div>
+    </aside>
+
+    <main class="principal">
+        <section class="apresentacao">
+            <div>
+                <small>TREINE ONDE VOCÊ ESTIVER</small>
+                <h1>Seu corpo em movimento.<br><em>Sua vida mais leve.</em></h1>
+                <p>Exercícios simples, rápidos e desenvolvidos para você praticar no conforto da sua casa.</p>
+                <a class="comecar" href="#proposta">Vamos começar →</a>
+            </div>
+            <img src="{% static 'imagens/index.jpg' %}" alt="Pessoa praticando exercício em casa">
+        </section>
+
+        <section class="proposta" id="proposta">
+            <h2>Uma proposta simples para grandes resultados</h2>
+            <p>Nosso objetivo é apresentar exercícios para serem praticados em casa, consumindo apenas <strong>30 minutos do seu dia.</strong></p>
+            <p>A sequência foi desenvolvida para queimar suas calorias excedentes, principalmente do abdômen, fardo esse da maioria das pessoas que tem vida sedentária.</p>
+            <div class="resultado">✓ <span>Trinta minutos por dia irão melhorar sua disposição, bem como levar você ao conforto emocional de saber que, em <strong>30 dias, os resultados irão aparecer.</strong></span></div>
+        </section>
+
+        <section class="escolhas">
+            <small>ESCOLHA SEU TREINO</small>
+            <h2>Por onde você quer começar?</h2>
+            <div class="cartoes">
+                <a href="{% url 'abdomen' %}"><b>◎</b><small>TREINO 01</small><h3>Exercícios de abdômen</h3><span>Acessar exercícios →</span></a>
+                <a href="{% url 'biceps' %}"><b>⌁</b><small>TREINO 02</small><h3>Exercícios para o bíceps</h3><span>Acessar exercícios →</span></a>
+                <a href="{% url 'gordura' %}"><b>♨</b><small>TREINO 03</small><h3>Queimando gordura</h3><span>Acessar exercícios →</span></a>
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+/* Área administrativa de clientes. */
+.conta .botao-admin{background:var(--verde);border-color:var(--verde);color:white}
+.pagina-admin{max-width:1180px;min-height:700px;margin:auto;padding:48px 25px}
+.admin-titulo{display:flex;align-items:flex-start;justify-content:space-between;gap:25px;margin-bottom:28px}
+.admin-titulo small,.formulario-admin>small{color:var(--verde);font-weight:bold;letter-spacing:1.2px}
+.admin-titulo h1,.formulario-admin h1{font-family:Georgia,serif;font-size:38px;margin:8px 0}
+.admin-titulo p{color:#61747a}
+.botao-secundario{padding:12px 16px;border:1px solid #bdc9c4;border-radius:7px;background:white;color:var(--escuro);text-decoration:none;font-weight:bold}
+.mensagem-sucesso{margin:15px 0;padding:15px 18px;border-left:4px solid var(--verde);background:#e9f3e5;color:#286e4a;font-weight:bold}
+.pesquisa-clientes{margin-bottom:25px;padding:20px;background:white;border:1px solid #deddd5;border-radius:10px}
+.pesquisa-clientes label{display:block;margin-bottom:8px;font-weight:bold}
+.pesquisa-clientes div{display:flex;gap:9px;align-items:center}
+.pesquisa-clientes input{flex:1;padding:12px;border:1px solid #bdc9c4;border-radius:6px}
+.pesquisa-clientes button{padding:12px 18px;border:0;border-radius:6px;background:var(--escuro);color:white;font-weight:bold;cursor:pointer}
+.pesquisa-clientes a{color:var(--verde);font-weight:bold}
+.tabela-responsiva{overflow-x:auto;background:white;border:1px solid #deddd5;border-radius:10px}
+.tabela-clientes{width:100%;border-collapse:collapse;min-width:820px}
+.tabela-clientes th{padding:14px;text-align:left;background:var(--escuro);color:white}
+.tabela-clientes td{padding:14px;border-bottom:1px solid #e1e5e3;color:#425b63}
+.tabela-clientes tr:last-child td{border-bottom:0}
+.situacao{display:inline-block;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.situacao.ativo{background:#dff1e4;color:#26734a}
+.situacao.inativo{background:#f8e3df;color:#9b3f36}
+.acoes-cliente{white-space:nowrap}
+.acoes-cliente a{margin-right:8px;padding:7px 10px;border-radius:5px;background:#e7f0df;color:#28764f;text-decoration:none;font-weight:bold}
+.acoes-cliente .excluir{background:#f8e3df;color:#9b3f36}
+.sem-clientes{text-align:center;padding:35px!important}
+.pagina-admin-formulario{background:var(--verde-claro)}
+.formulario-admin{width:min(600px,100%)}
+.formulario-admin input[type="text"],.formulario-admin input[type="email"]{width:100%;padding:11px;border:1px solid #bdc9c4;border-radius:6px}
+.formulario-admin input[type="checkbox"]{width:auto;margin-right:8px}
+.botoes-formulario{display:flex;gap:12px;align-items:center;margin-top:22px}
+.botoes-formulario button{flex:1}
+.botoes-formulario a{padding:12px;color:var(--verde);font-weight:bold;text-decoration:none}
+.aviso-exclusao{border-top:5px solid #b94a48}
+.alerta{padding:14px;background:#f8e3df;color:#873b34;border-radius:6px}
+.botoes-formulario .botao-excluir{background:#b94a48;color:white}
+@media(max-width:800px){.admin-titulo{flex-direction:column}.pesquisa-clientes div{align-items:stretch;flex-direction:column}.botoes-formulario{flex-direction:column}.botoes-formulario button,.botoes-formulario a{width:100%;text-align:center}.conta .botao-admin{display:none}}

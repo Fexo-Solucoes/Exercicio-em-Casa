@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block titulo %}Editar cliente | Exercícios em Casa{% endblock %}
+{% block conteudo %}
+<main class="pagina-formulario pagina-admin-formulario">
+    <form class="formulario formulario-admin" method="post">
+        <small>ÁREA RESTRITA AO ADMINISTRADOR</small>
+        <h1>Editar cliente</h1>
+        <p>Cadastro selecionado: <strong>{{ cliente.username }}</strong></p>
+        {% csrf_token %}
+        {{ formulario.as_p }}
+        <div class="botoes-formulario"><button type="submit">SALVAR ALTERAÇÕES</button><a href="{% url 'lista_clientes' %}">CANCELAR</a></div>
+    </form>
+</main>
+{% endblock %}

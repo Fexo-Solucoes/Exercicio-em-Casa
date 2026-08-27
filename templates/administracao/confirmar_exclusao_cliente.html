@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block titulo %}Excluir cliente | Exercícios em Casa{% endblock %}
+{% block conteudo %}
+<main class="pagina-formulario pagina-admin-formulario">
+    <form class="formulario formulario-admin aviso-exclusao" method="post">
+        <small>CONFIRMAÇÃO OBRIGATÓRIA</small>
+        <h1>Excluir cliente</h1>
+        <p>Você realmente deseja excluir o cadastro de <strong>{{ cliente.username }}</strong>?</p>
+        <p class="alerta">Esta operação também apagará os dados desse usuário e não poderá ser desfeita.</p>
+        {% csrf_token %}
+        <div class="botoes-formulario"><button class="botao-excluir" type="submit">SIM, EXCLUIR CLIENTE</button><a href="{% url 'lista_clientes' %}">NÃO, VOLTAR</a></div>
+    </form>
+</main>
+{% endblock %}
